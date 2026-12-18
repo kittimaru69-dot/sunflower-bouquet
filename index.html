@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ช่อดอกทานตะวัน</title>
+  <style>
+    :root {
+      --ink: #4a3a24;
+      --paper: #fffaf0;
+      --sun: #ffc928;
+      --gold: #ed9d12;
+      --leaf: #668c47;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: "Trebuchet MS", "Noto Sans Thai", sans-serif;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(255, 255, 255, .9) 0 8%, transparent 28%),
+        linear-gradient(180deg, #dcecf3 0%, #f5f1dc 68%, #dfe2bd 100%);
+    }
+
+    .sky {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .sun {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      top: 8%;
+      right: 12%;
+      border-radius: 50%;
+      background: rgba(255, 228, 124, .78);
+      box-shadow: 0 0 70px 35px rgba(255, 229, 143, .42);
+      animation: glow 5s ease-in-out infinite;
+    }
+
+    .hill {
+      position: absolute;
+      width: 130%;
+      height: 28%;
+      left: -15%;
+      bottom: -16%;
+      border-radius: 50% 50% 0 0;
+      background: #98a96c;
+      opacity: .45;
+    }
+
+    .cloud {
+      position: absolute;
+      width: 130px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .58);
+      filter: blur(.2px);
+      animation: float-cloud 24s linear infinite;
+    }
+
+    .cloud::before,
+    .cloud::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .cloud::before { width: 52px; height: 52px; left: 24px; bottom: 5px; }
+    .cloud::after { width: 70px; height: 70px; right: 14px; bottom: 2px; }
+    .cloud.one { top: 15%; left: -150px; }
+    .cloud.two { top: 30%; left: -180px; animation-delay: -13s; transform: scale(.72); }
+
+    .art {
+      position: absolute;
+      z-index: 2;
+      width: min(480px, 94vw);
+      height: min(1000px, 94vh);
+      left: 50%;
+      bottom: -2%;
+      transform: translateX(-50%);
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .bouquet {
+      transform-origin: 360px 700px;
+      animation: sway 5.8s ease-in-out infinite;
+    }
+
+    .person {
+      transform-origin: 360px 800px;
+      animation: person-sway 6.2s ease-in-out infinite;
+    }
+
+    .clothes {
+      fill: #202b3d;
+      stroke: #111a28;
+      stroke-width: 4;
+      stroke-linejoin: round;
+    }
+
+    .pants {
+      fill: #263248;
+      stroke: #172131;
+      stroke-width: 4;
+      stroke-linejoin: round;
+    }
+
+    .stem {
+      fill: none;
+      stroke: #5d803d;
+      stroke-width: 10;
+      stroke-linecap: round;
+    }
+
+    .stem-thin {
+      fill: none;
+      stroke: #759a50;
+      stroke-width: 6;
+      stroke-linecap: round;
+    }
+
+    .leaf {
+      fill: var(--leaf);
+      stroke: #50733a;
+      stroke-width: 2;
+    }
+
+    .petal {
+      fill: url(#petalGradient);
+      stroke: #e5a51e;
+      stroke-width: 1.2;
+    }
+
+    .flower {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .center {
+      fill: url(#centerGradient);
+      stroke: #6f431f;
+      stroke-width: 3;
+    }
+
+    .seed {
+      fill: #8b5b2e;
+      opacity: .78;
+    }
+
+    .ribbon {
+      fill: #b94f52;
+      filter: drop-shadow(0 5px 4px rgba(74, 58, 36, .18));
+    }
+
+    .ribbon-light { fill: #d66b6d; }
+
+    .title {
+      position: absolute;
+      z-index: 3;
+      left: 50%;
+      top: 2%;
+      transform: translateX(-50%);
+      margin: 0;
+      color: rgba(74, 58, 36, .68);
+      font-size: clamp(14px, 2vw, 20px);
+      letter-spacing: .12em;
+      text-align: center;
+      opacity: 0;
+      animation: title-in 1.5s .5s forwards;
+      pointer-events: none;
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: translateY(135px) rotate(-1.2deg) translateX(-3px); }
+      50% { transform: translateY(135px) rotate(1.5deg) translateX(5px); }
+    }
+
+    @keyframes person-sway {
+      0%, 100% { transform: rotate(-1deg) translateY(0); }
+      50% { transform: rotate(1deg) translateY(-5px); }
+    }
+
+    @keyframes flower-nod {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    @keyframes petal-breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(.96, 1.03); }
+    }
+
+    @keyframes glow {
+      0%, 100% { transform: scale(1); opacity: .78; }
+      50% { transform: scale(1.06); opacity: .92; }
+    }
+
+    @keyframes float-cloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 300px)); }
+    }
+
+    @keyframes title-in {
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      .art { width: 96vw; height: 94vh; bottom: 1%; }
+      .sun { width: 110px; height: 110px; right: 5%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud one"></div>
+    <div class="cloud two"></div>
+    <div class="hill"></div>
+  </div>
+
+  <main class="art" aria-label="ภาพบุคคลยืนถือช่อดอกทานตะวันที่กำลังไหว">
+    <svg viewBox="120 0 480 1000" role="img" aria-label="บุคคลยืนถือช่อดอกทานตะวัน">
+      <defs>
+        <radialGradient id="centerGradient" cx="42%" cy="38%">
+          <stop offset="0" stop-color="#9d7040"/>
+          <stop offset=".55" stop-color="#704322"/>
+          <stop offset="1" stop-color="#3d2617"/>
+        </radialGradient>
+        <linearGradient id="petalGradient" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stop-color="#efa91d"/>
+          <stop offset=".7" stop-color="#ffd33a"/>
+          <stop offset="1" stop-color="#ffe66a"/>
+        </linearGradient>
+        <clipPath id="personCutout" clipPathUnits="userSpaceOnUse">
+          <path d="M350 995 C286 995 230 1030 190 1080 C145 1140 120 1222 105 1325 C92 1420 100 1518 77 1626 C55 1728 28 1855 12 1995 C88 2035 154 2055 230 2060 L520 2060 C602 2045 680 2023 738 1990 C720 1844 697 1735 673 1627 C650 1536 660 1435 645 1330 C630 1225 598 1145 550 1083 C506 1030 427 995 350 995 Z"/>
+        </clipPath>
+      </defs>
+
+      <ellipse cx="360" cy="960" rx="125" ry="18" fill="#43533a" opacity=".22"/>
+
+      <g class="person">
+        <path class="pants" d="M275 633 Q360 610 445 633 L430 855 L412 934 Q384 946 354 934 L351 760 L330 934 Q300 946 270 934 L261 850Z"/>
+        <path d="M270 918 Q307 932 344 922 L337 958 Q307 971 273 960Z" fill="#171c26"/>
+        <path d="M360 922 Q397 932 430 918 L438 960 Q405 974 369 958Z" fill="#171c26"/>
+        <path class="clothes" d="M285 345 Q322 323 360 326 Q402 323 435 345 L474 445 L441 467 L430 650 Q360 676 282 650 L279 467 L246 445Z"/>
+        <path d="M285 350 Q360 385 435 350 L430 402 Q360 434 290 402Z" fill="#2c394d" opacity=".7"/>
+        <path d="M252 433 Q221 487 254 548 L278 704 Q286 756 313 784 L337 759 Q315 726 311 690 L287 516 L307 464Z" class="clothes"/>
+        <path d="M468 433 Q499 487 466 548 L442 704 Q434 756 407 784 L383 759 Q405 726 409 690 L433 516 L413 464Z" class="clothes"/>
+        <path d="M307 766 Q321 747 340 763 L354 790 Q346 807 328 804 L298 787Z" fill="#d79e7d" stroke="#a66c55" stroke-width="3"/>
+        <path d="M413 766 Q399 747 380 763 L366 790 Q374 807 392 804 L422 787Z" fill="#d79e7d" stroke="#a66c55" stroke-width="3"/>
+        <svg x="210" y="92" width="300" height="480" viewBox="0 950 750 1200" preserveAspectRatio="xMidYMid meet" overflow="hidden" aria-hidden="true">
+          <image href="./person.jpeg" x="0" y="0" width="750" height="2650" clip-path="url(#personCutout)"/>
+        </svg>
+      </g>
+
+      <g class="bouquet">
+        <g class="stems">
+          <path class="stem" d="M355 700 C345 590 310 520 232 410"/>
+          <path class="stem" d="M368 700 C380 570 430 500 510 360"/>
+          <path class="stem" d="M360 700 C354 560 358 445 360 290"/>
+          <path class="stem-thin" d="M362 700 C322 610 260 540 155 505"/>
+          <path class="stem-thin" d="M370 700 C420 610 500 530 585 500"/>
+        </g>
+
+        <g class="leaves">
+          <path class="leaf" d="M304 582 C250 548 206 550 205 581 C244 604 277 608 304 582Z"/>
+          <path class="leaf" d="M322 518 C278 478 240 470 231 498 C261 532 296 537 322 518Z"/>
+          <path class="leaf" d="M397 575 C447 536 496 540 498 570 C463 596 425 605 397 575Z"/>
+          <path class="leaf" d="M407 506 C452 460 493 458 501 489 C470 522 438 530 407 506Z"/>
+          <path class="leaf" d="M342 435 C294 402 261 407 260 435 C287 457 323 458 342 435Z"/>
+          <path class="leaf" d="M380 447 C428 414 467 421 468 451 C440 472 405 468 380 447Z"/>
+          <path class="leaf" d="M287 632 C233 610 196 620 201 650 C242 662 275 658 287 632Z"/>
+          <path class="leaf" d="M430 630 C480 597 522 605 523 635 C486 658 455 656 430 630Z"/>
+        </g>
+
+        <g id="flowers"></g>
+
+        <g class="wrapping">
+          <path d="M260 590 C282 568 438 568 461 590 L425 700 L295 700Z" fill="#f3e0ae" opacity=".78"/>
+          <path d="M260 590 L355 744 L295 700Z" fill="#d8c18d" opacity=".6"/>
+          <path d="M461 590 L355 744 L425 700Z" fill="#ead59d" opacity=".72"/>
+          <path d="M355 744 C340 750 326 750 314 744" fill="none" stroke="#a98f5e" stroke-width="3"/>
+        </g>
+
+        <g class="ribbon">
+          <ellipse cx="360" cy="625" rx="82" ry="24" fill="#a94246"/>
+          <path d="M330 615 C280 595 240 610 242 650 C276 652 305 644 348 632Z" class="ribbon-light"/>
+          <path d="M390 615 C440 595 480 610 478 650 C444 652 415 644 372 632Z" class="ribbon-light"/>
+          <ellipse cx="360" cy="624" rx="43" ry="18" fill="#bd5356"/>
+        </g>
+      </g>
+    </svg>
+  </main>
+
+  <p class="title">ดอกทานตะวัน · ตามสายลม</p>
+
+  <script>
+    const flowers = document.getElementById("flowers");
+    const specs = [
+      { cx: 360, cy: 295, r: 98, petals: 20, className: "flower", scale: 1.05 },
+      { cx: 510, cy: 372, r: 82, petals: 18, className: "flower two", scale: .88 },
+      { cx: 232, cy: 422, r: 78, petals: 18, className: "flower three", scale: .84 },
+      { cx: 155, cy: 511, r: 62, petals: 16, className: "flower four", scale: .68 },
+      { cx: 585, cy: 506, r: 64, petals: 16, className: "flower five", scale: .70 }
+    ];
+
+    const ns = "http://www.w3.org/2000/svg";
+
+    function petal(cx, cy, angle, length, width) {
+      const transform = `translate(${cx} ${cy}) rotate(${angle})`;
+      const path = document.createElementNS(ns, "ellipse");
+      path.setAttribute("class", "petal");
+      path.setAttribute("cx", "0");
+      path.setAttribute("cy", -length);
+      path.setAttribute("rx", width);
+      path.setAttribute("ry", length);
+      path.setAttribute("transform", transform);
+      return path;
+    }
+
+    specs.forEach((spec) => {
+      const group = document.createElementNS(ns, "g");
+      group.setAttribute("class", spec.className);
+      group.setAttribute("transform", `translate(${spec.cx} ${spec.cy}) scale(${spec.scale})`);
+      group.setAttribute("transform-origin", "0 0");
+
+      for (let i = 0; i < spec.petals; i++) {
+        const angle = (360 / spec.petals) * i;
+        group.appendChild(petal(0, 0, angle, spec.r * .58, spec.r * .18));
+      }
+
+      const center = document.createElementNS(ns, "circle");
+      center.setAttribute("class", "center");
+      center.setAttribute("cx", "0");
+      center.setAttribute("cy", "0");
+      center.setAttribute("r", spec.r * .34);
+      group.appendChild(center);
+
+      for (let i = 0; i < 38; i++) {
+        const a = i * 2.399;
+        const radius = spec.r * .31 * Math.sqrt(i / 38);
+        const seed = document.createElementNS(ns, "circle");
+        seed.setAttribute("class", "seed");
+        seed.setAttribute("cx", Math.cos(a) * radius);
+        seed.setAttribute("cy", Math.sin(a) * radius);
+        seed.setAttribute("r", Math.max(1.2, spec.r * .018));
+        group.appendChild(seed);
+      }
+
+      flowers.appendChild(group);
+    });
+  </script>
+</body>
+</html>
